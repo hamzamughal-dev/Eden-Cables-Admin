@@ -94,11 +94,11 @@ export function CategoryTable({
   return (
     <div className="space-y-6">
       {toastMessage && (
-        <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm flex items-center justify-between animate-in fade-in">
+        <div className="p-3.5 rounded-xl bg-[#23262b] border border-[#393e46] text-white text-sm flex items-center justify-between animate-in fade-in shadow-md">
           <span>{toastMessage}</span>
           <button
             onClick={() => setToastMessage(null)}
-            className="text-emerald-400 hover:text-white cursor-pointer ml-4 text-xs font-semibold"
+            className="text-[#e01b22] hover:text-white cursor-pointer ml-4 text-xs font-semibold transition-colors"
           >
             Dismiss
           </button>
@@ -141,7 +141,7 @@ export function CategoryTable({
               >
                 <span>{wt.name}</span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                  className={`type-label px-1.5 py-0.5 rounded-full ${
                     isSelected ? "bg-white/20 text-white" : "bg-slate-200 text-slate-600"
                   }`}
                 >
@@ -282,7 +282,7 @@ export function CategoryTable({
 
                       <td className="py-4 px-4 text-center whitespace-nowrap">
                         <Badge
-                          variant={hasProducts ? "cyan" : "secondary"}
+                          variant={hasProducts ? "default" : "secondary"}
                           className="text-xs font-semibold gap-1.5"
                         >
                           <Package className="h-3 w-3" />

@@ -235,7 +235,7 @@ export function ProductForm({
           </Link>
           <Button
             type="submit"
-            variant="emerald"
+            variant="red"
             size="sm"
             disabled={isSubmitting || isUploadingImage}
             className="cursor-pointer font-semibold shadow-sm gap-2"
@@ -369,7 +369,7 @@ export function ProductForm({
                       key={dim}
                       type="button"
                       onClick={() => handleDimensionSelect(dim)}
-                      className={`px-3 py-1.5 rounded-md text-xs font-mono transition-colors cursor-pointer ${
+                      className={`min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-md text-xs font-mono transition-colors cursor-pointer flex items-center justify-center ${
                         isMatch
                           ? "bg-[#e01b22] text-white font-bold shadow-xs"
                           : "bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900"
@@ -496,7 +496,7 @@ export function ProductForm({
                 <p className="mt-1.5 text-xs text-rose-500">{errors.price.message}</p>
               )}
               <p className="mt-2 text-[11px] text-slate-500 flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#e01b22] shrink-0" />
                 This rate is directly shown to clients on the storefront. No discount or stock limits applied.
               </p>
             </div>
@@ -596,12 +596,12 @@ export function ProductForm({
           </div>
 
           {/* Availability Info Badge */}
-          <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/60 text-emerald-800 space-y-1.5 text-xs">
+          <div className="p-4 rounded-xl border border-[#e4e7ea] bg-[#fbfcfd] text-[#23262b] space-y-1.5 text-xs">
             <div className="font-semibold flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-[#e01b22] shrink-0" />
               <span>Always Available Guarantee</span>
             </div>
-            <p className="text-[11px] text-emerald-700 leading-relaxed">
+            <p className="text-[11px] text-[#5a5f66] leading-relaxed">
               Products are treated as continuously manufactured and in-stock. Stock tracking and quantities have been disabled.
             </p>
           </div>

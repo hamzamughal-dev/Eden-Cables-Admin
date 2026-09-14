@@ -59,7 +59,7 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
           <Logo href="/dashboard" badge="Admin" />
           <button
             onClick={() => setMobileOpen(false)}
-            className="lg:hidden p-1 text-slate-400 hover:text-slate-700"
+            className="lg:hidden min-w-[44px] min-h-[44px] p-2.5 rounded-[6px] text-slate-500 hover:text-slate-800 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close menu"
           >
             <X className="h-5 w-5" />
@@ -71,7 +71,7 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
           {ADMIN_NAV_SECTIONS.map((section, idx) => (
             <div key={idx} className="space-y-1.5">
               {section.title && (
-                <h4 className="px-3 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400">
+                <h4 className="px-3 type-label font-mono font-bold uppercase tracking-wider text-muted">
                   {section.title}
                 </h4>
               )}
@@ -84,7 +84,7 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
                       className={cn(
-                        "group flex items-center justify-between rounded-[6px] px-3 py-2 text-sm font-medium transition-all duration-150",
+                        "group flex items-center justify-between min-h-[44px] rounded-[6px] px-3 py-2 text-sm font-medium transition-all duration-150",
                         active
                           ? "bg-[#e01b22] text-white font-semibold shadow-sm"
                           : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
@@ -106,7 +106,7 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
                       {item.badge && (
                         <Badge
                           variant={item.badgeVariant || "default"}
-                          className="text-[10px] px-1.5 py-0 font-bold"
+                          className="type-label px-1.5 py-0.5 font-bold"
                         >
                           {item.badge}
                         </Badge>
@@ -131,7 +131,7 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
               <span className="text-xs font-semibold text-slate-900 truncate max-w-[130px]">
                 {adminName}
               </span>
-              <span className="text-[10px] text-slate-500 truncate max-w-[130px] font-mono">
+              <span className="type-caption text-muted truncate max-w-[130px] font-mono">
                 {adminEmail}
               </span>
             </div>
@@ -152,11 +152,11 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
 
   return (
     <>
-      {/* Mobile Menu Trigger */}
-      <div className="lg:hidden fixed top-3 left-4 z-40">
+      {/* Mobile Menu Trigger (44x44px minimum) */}
+      <div className="lg:hidden fixed top-3 left-3 z-40">
         <button
           onClick={() => setMobileOpen(true)}
-          className="p-2 rounded-[6px] bg-white text-slate-700 border border-slate-200 shadow-sm cursor-pointer"
+          className="min-w-[44px] min-h-[44px] p-2.5 rounded-[6px] bg-white text-slate-700 border border-slate-200 shadow-sm cursor-pointer flex items-center justify-center hover:bg-slate-50 transition-colors"
           aria-label="Open sidebar"
         >
           <Menu className="h-5 w-5" />
@@ -168,14 +168,15 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
         {navContent}
       </aside>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer with guaranteed backdrop click area */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
             onClick={() => setMobileOpen(false)}
+            aria-label="Close overlay"
           />
-          <div className="fixed inset-y-0 left-0 w-72 max-w-full shadow-2xl">
+          <div className="fixed inset-y-0 left-0 w-72 max-w-[calc(100vw-56px)] sm:max-w-xs shadow-2xl">
             {navContent}
           </div>
         </div>

@@ -22,10 +22,9 @@ export function Logo({ className, badge = "Admin", href = "/dashboard" }: LogoPr
         <Image
           src="/logo.png"
           alt="Eden Cables"
-          width={130}
-          height={36}
+          width={745}
+          height={335}
           className="h-7 sm:h-8 w-auto object-contain"
-          style={{ width: "auto" }}
           priority
         />
       </div>

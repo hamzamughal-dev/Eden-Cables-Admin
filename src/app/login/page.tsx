@@ -64,7 +64,7 @@ function AdminLoginForm() {
           <div>
             <h3 className="text-base font-bold text-slate-900">Administrator Sign In</h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Only verified operations staff with role=&quot;admin&quot; can authenticate.
+              Only verified operations staff can authenticate.
             </p>
           </div>
 

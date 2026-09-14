@@ -32,9 +32,13 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  let user = null;
+  try {
+    const { data } = await supabase.auth.getUser();
+    user = data?.user ?? null;
+  } catch {
+    user = null;
+  }
 
   const pathname = request.nextUrl.pathname;
 
@@ -48,7 +52,13 @@ export async function updateSession(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     url.searchParams.set("redirectTo", pathname);
-    return NextResponse.redirect(url);
+    const redirectResponse = NextResponse.redirect(url);
+    request.cookies.getAll().forEach((cookie) => {
+      if (cookie.name.startsWith("sb-") && cookie.name.includes("-auth-token")) {
+        redirectResponse.cookies.delete(cookie.name);
+      }
+    });
+    return redirectResponse;
   }
 
   if (user && pathname === "/login") {

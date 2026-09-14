@@ -17,7 +17,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+            className="block type-label font-semibold text-slate-700"
           >
             {label}
           </label>
@@ -27,15 +27,15 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           type={type}
           ref={ref}
           className={cn(
-            "flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:ring-cyan-400 transition-colors",
-            error && "border-rose-500 focus:ring-rose-500 dark:border-rose-500",
+            "flex min-h-[44px] w-full rounded-[6px] border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 placeholder:text-muted focus:outline-none focus:border-[#e01b22] focus:ring-1 focus:ring-[#e01b22] disabled:cursor-not-allowed disabled:opacity-50 transition-colors",
+            error && "border-[#b3121a] focus:border-[#b3121a] focus:ring-[#b3121a]",
             className
           )}
           {...props}
         />
-        {error && <p className="text-xs text-rose-500 mt-1">{error}</p>}
+        {error && <p className="type-caption text-[#b3121a] font-medium mt-1">{error}</p>}
         {helperText && !error && (
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="type-caption text-muted mt-1">
             {helperText}
           </p>
         )}

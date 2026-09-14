@@ -174,10 +174,10 @@ export function RequestDetailsModal({
                     type="button"
                     onClick={() => handleStatusChange(s.value)}
                     disabled={updatingStatus}
-                    className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all border text-center flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 ${
+                    className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all border text-center flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 min-h-[44px] ${
                       isCurrent
-                        ? "bg-emerald-50 border-emerald-500/50 text-emerald-700 shadow-2xs"
-                        : "bg-white border-slate-300 text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+                        ? "bg-[#23262b] border-[#23262b] text-white shadow-sm"
+                        : "bg-white border-[#e4e7ea] text-[#23262b] hover:bg-[#f4f6f8]"
                     }`}
                   >
                     {isTargetPending ? (
@@ -187,7 +187,7 @@ export function RequestDetailsModal({
                       </>
                     ) : (
                       <>
-                        {isCurrent && <Check className="h-3.5 w-3.5 text-emerald-600" />}
+                        {isCurrent && <Check className="h-3.5 w-3.5 text-[#e01b22]" />}
                         <span>{s.label}</span>
                       </>
                     )}
@@ -228,7 +228,7 @@ export function RequestDetailsModal({
                       <td className="py-2.5 px-3">
                         <div className="font-semibold text-slate-900 flex items-center gap-1.5">
                           {item.dimension && (
-                            <span className="font-mono text-[10px] font-extrabold text-[#e01b22] bg-red-50 px-1.5 py-0.2 rounded border border-red-200 shrink-0">
+                            <span className="type-mono font-bold text-[#b3121a] bg-red-50 px-1.5 py-0.5 rounded border border-red-200 shrink-0">
                               {item.dimension}
                             </span>
                           )}
@@ -237,7 +237,7 @@ export function RequestDetailsModal({
                       </td>
                       <td className="py-2.5 px-3 text-center">
                         <span
-                          className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded border ${
+                          className={`inline-block type-label px-2 py-0.5 rounded border ${
                             item.unit === "coil"
                               ? "bg-amber-50 text-amber-900 border-amber-300"
                               : "bg-slate-100 text-slate-700 border-slate-200"

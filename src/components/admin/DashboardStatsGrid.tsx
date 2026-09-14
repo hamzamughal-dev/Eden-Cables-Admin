@@ -33,7 +33,7 @@ export function DashboardStatsGrid({
       subtitle: "Single, Double, 3-Core, 4-Core",
       href: "/categories",
       icon: Layers,
-      iconBg: "bg-cyan-500/10 text-cyan-600 border-cyan-500/20",
+      iconBg: "bg-slate-100 text-slate-800 border-slate-200",
       cta: "Manage Categories",
     },
     {
@@ -47,15 +47,15 @@ export function DashboardStatsGrid({
       icon: Clock,
       iconBg:
         pendingRequests > 0
-          ? "bg-amber-500/15 text-amber-600 border-amber-500/30 animate-pulse"
+          ? "bg-amber-500/15 text-amber-700 border-amber-500/30 animate-pulse"
           : "bg-slate-100 text-slate-500 border-slate-200",
       badge:
         pendingRequests > 0 ? (
-          <Badge variant="warning" className="text-[10px] px-1.5 py-0">
+          <Badge variant="warning" className="type-label px-1.5 py-0.5">
             Action Needed
           </Badge>
         ) : (
-          <Badge variant="emerald" className="text-[10px] px-1.5 py-0">
+          <Badge variant="default" className="type-label px-1.5 py-0.5">
             Clear
           </Badge>
         ),
@@ -67,7 +67,7 @@ export function DashboardStatsGrid({
       subtitle: "Commercial & project inquiries",
       href: "/requests",
       icon: ShoppingCart,
-      iconBg: "bg-blue-500/10 text-blue-600 border-blue-500/20",
+      iconBg: "bg-red-50 text-[#e01b22] border-red-200",
       cta: "View All Inquiries",
     },
   ];

@@ -144,18 +144,18 @@ export function RequestsTable({
   return (
     <div className="space-y-6">
       {toastMessage && (
-        <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm flex items-center justify-between animate-in fade-in">
+        <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm flex items-center justify-between shadow-md animate-in fade-in">
           <span>{toastMessage}</span>
           <button
             onClick={() => setToastMessage(null)}
-            className="text-emerald-400 hover:text-white cursor-pointer ml-4 text-xs font-semibold"
+            className="text-slate-300 hover:text-white cursor-pointer ml-4 text-xs font-semibold"
           >
             Dismiss
           </button>
         </div>
       )}
 
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-slate-200">
+      <div className="flex items-center gap-2 overflow-x-auto flex-nowrap scrollbar-none pb-1 border-b border-slate-200">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.key;
           return (
@@ -171,7 +171,7 @@ export function RequestsTable({
             >
               <span>{tab.label}</span>
               <span
-                className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
+                className={`px-1.5 py-0.5 rounded-full type-mono font-bold ${
                   isActive
                     ? "bg-[#e01b22]/20 text-[#b3121a]"
                     : "bg-slate-100 text-slate-600"
@@ -205,7 +205,7 @@ export function RequestsTable({
       {/* Requests Table */}
       <div className="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-slate-700">
+          <table className="w-full min-w-[760px] text-left text-sm text-slate-700">
             <thead className="border-b border-slate-200 bg-slate-50/80 text-xs uppercase tracking-wider text-slate-500">
               <tr>
                 <th scope="col" className="py-3.5 px-4 font-semibold">
@@ -272,7 +272,7 @@ export function RequestsTable({
                             return (
                               <div className="space-y-1">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="font-bold text-[10px] bg-red-50 text-[#e01b22] px-2 py-0.5 rounded border border-red-200">
+                                  <span className="type-label bg-red-50 text-[#b3121a] px-2 py-0.5 rounded border border-red-200">
                                     {quote.items.length} Specifications
                                   </span>
                                   <span className="text-xs font-semibold text-slate-900 truncate max-w-[200px]" title={quote.items.map((i) => i.product_name).join(", ")}>
@@ -283,7 +283,7 @@ export function RequestsTable({
                                   <span className="font-mono font-bold text-[#e01b22]">
                                     {formatCurrency(quote.totalEstimatedCost)}
                                   </span>
-                                  <span className="text-[11px] text-slate-400 font-mono">
+                                  <span className="type-caption text-muted font-mono">
                                     ({quote.items.map((it) => `${it.quantity}${it.unit === "coil" ? "c" : "m"}`).join(", ")})
                                   </span>
                                 </div>
@@ -296,7 +296,7 @@ export function RequestsTable({
                             <div className="space-y-0.5">
                               <div className="font-semibold text-slate-900 truncate max-w-xs flex items-center gap-1.5">
                                 {singleItem?.dimension && (
-                                  <span className="font-mono text-[10px] font-extrabold text-[#e01b22] bg-red-50 px-1.5 py-0.2 rounded border border-red-200 shrink-0">
+                                  <span className="type-mono font-bold text-[#b3121a] bg-red-50 px-1.5 py-0.5 rounded border border-red-200 shrink-0">
                                     {singleItem.dimension}
                                   </span>
                                 )}

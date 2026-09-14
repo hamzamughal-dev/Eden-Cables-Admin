@@ -27,18 +27,18 @@ export function AdminHeader({ title, subtitle, adminEmail, action }: AdminHeader
 
   return (
     <header className="sticky top-0 z-30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 bg-white/95 px-6 py-4 backdrop-blur-md">
-      <div className="pl-10 lg:pl-0">
+      <div className="pl-14 sm:pl-16 lg:pl-0">
         <div className="flex items-center gap-2.5">
-          <h1 className="text-xl font-bold font-heading tracking-tight text-slate-900">
+          <h1 className="type-h2 text-slate-900">
             {title}
           </h1>
-          <span className="gap-1 hidden sm:inline-flex text-[10px] font-mono font-bold uppercase tracking-wider bg-[#e01b22] text-white px-2 py-0.5 rounded-[4px]">
+          <span className="gap-1 hidden sm:inline-flex type-label font-mono font-bold uppercase tracking-wider bg-[#e01b22] text-white px-2 py-0.5 rounded-[4px]">
             <Shield className="h-3 w-3 inline mr-1 -mt-0.5" />
             Admin Console
           </span>
         </div>
         {subtitle && (
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="type-caption text-muted mt-0.5">
             {subtitle}
           </p>
         )}
@@ -48,7 +48,7 @@ export function AdminHeader({ title, subtitle, adminEmail, action }: AdminHeader
         {adminEmail && (
           <div className="hidden md:flex items-center gap-2 rounded-[6px] bg-slate-100 border border-slate-200 px-3 py-1.5 text-xs text-slate-700">
             <ShieldCheck className="h-3.5 w-3.5 text-[#e01b22]" />
-            <span className="font-mono text-[11px]">{adminEmail}</span>
+            <span className="type-mono">{adminEmail}</span>
           </div>
         )}
 

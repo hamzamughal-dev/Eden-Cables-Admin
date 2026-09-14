@@ -19,30 +19,30 @@ export function RequestStatusBadge({
       label: "Pending Review",
       icon: Clock,
       style:
-        "bg-amber-500/15 text-amber-300 border-amber-500/30 hover:bg-amber-500/20",
+        "bg-[#f4f6f8] text-[#23262b] border-[#d5d9de] hover:bg-[#e4e7ea]",
     },
     contacted: {
       label: "Customer Contacted",
       icon: PhoneCall,
       style:
-        "bg-cyan-500/15 text-cyan-300 border-cyan-500/30 hover:bg-cyan-500/20",
+        "bg-[#23262b] text-white border-[#23262b] hover:bg-[#393e46]",
     },
     completed: {
       label: "Completed",
       icon: CheckCircle2,
       style:
-        "bg-emerald-500/15 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/20",
+        "bg-red-50 text-[#b3121a] border-red-200 hover:bg-red-100",
     },
     cancelled: {
       label: "Cancelled",
       icon: XCircle,
       style:
-        "bg-slate-700/40 text-slate-300 border-slate-700 hover:bg-slate-700/60",
+        "bg-[#f4f6f8] text-[#5a5f66] border-[#e4e7ea] hover:bg-[#e4e7ea]",
     },
   }[status] || {
     label: status,
     icon: Clock,
-    style: "bg-slate-800 text-slate-300 border-slate-700",
+    style: "bg-[#f4f6f8] text-[#23262b] border-[#e4e7ea]",
   };
 
   const IconComponent = config.icon;

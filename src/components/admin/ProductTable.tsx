@@ -153,11 +153,11 @@ export function ProductTable({
   return (
     <div className="space-y-6">
       {successToast && (
-        <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm flex items-center justify-between animate-in fade-in">
+        <div className="p-3.5 rounded-xl bg-[#23262b] border border-[#393e46] text-white text-sm flex items-center justify-between animate-in fade-in shadow-md">
           <span>{successToast}</span>
           <button
             onClick={() => setSuccessToast(null)}
-            className="text-emerald-400 hover:text-white cursor-pointer ml-4 text-xs font-semibold"
+            className="text-[#e01b22] hover:text-white cursor-pointer ml-4 text-xs font-semibold transition-colors"
           >
             Dismiss
           </button>
@@ -167,7 +167,7 @@ export function ProductTable({
       {/* Filter and Action Bar */}
       <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-4 shadow-xs">
         {/* Metal Switcher Tabs */}
-        <div className="flex items-center gap-2 border-b border-slate-100 pb-3 overflow-x-auto">
+        <div className="flex items-center gap-2 border-b border-slate-100 pb-3 overflow-x-auto flex-nowrap scrollbar-none">
           <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-2 shrink-0 flex items-center gap-1.5">
             <Zap className="h-3.5 w-3.5 text-[#e01b22]" /> Metal:
           </span>
@@ -203,7 +203,7 @@ export function ProductTable({
               >
                 <span>{wt.name}</span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                  className={`type-label px-1.5 py-0.5 rounded-full ${
                     isSelected ? "bg-white/20 text-white" : "bg-slate-200 text-slate-600"
                   }`}
                 >
@@ -272,7 +272,7 @@ export function ProductTable({
       {/* Specifications Table */}
       <div className="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-slate-700">
+          <table className="w-full min-w-[760px] text-left text-sm text-slate-700">
             <thead className="border-b border-slate-200 bg-slate-50/80 text-xs uppercase tracking-wider text-slate-500">
               <tr>
                 <th scope="col" className="py-3.5 px-4 font-semibold w-16 text-center">
@@ -329,7 +329,7 @@ export function ProductTable({
                     ) : (
                       <div className="mt-4">
                         <Link href="/products/new">
-                          <Button variant="emerald" size="sm">
+                          <Button variant="red" size="sm">
                             <Plus className="mr-2 h-4 w-4" />
                             Add Specification
                           </Button>
@@ -393,14 +393,14 @@ export function ProductTable({
                           <span
                             className={`inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded border ${
                               metalName.toLowerCase().includes("copper")
-                                ? "bg-amber-50 text-amber-900 border-amber-300"
-                                : "bg-slate-100 text-slate-700 border-slate-300"
+                                ? "bg-[#23262b] text-white border-[#23262b]"
+                                : "bg-[#f4f6f8] text-[#5a5f66] border-[#e4e7ea]"
                             }`}
                           >
-                            <Zap className="h-3 w-3" />
+                            <Zap className={`h-3 w-3 ${metalName.toLowerCase().includes("copper") ? "text-[#e01b22]" : "text-[#5a5f66]"}`} />
                             {metalName}
                           </span>
-                          <Badge variant="cyan" className="font-medium text-xs">
+                          <Badge variant="secondary" className="font-medium text-xs">
                             {cat?.name || "General"}
                           </Badge>
                         </div>
@@ -411,13 +411,13 @@ export function ProductTable({
                         <div className="font-mono text-sm font-bold text-slate-900">
                           {formatCurrency(numPrice)}
                         </div>
-                        <span className="text-[10px] text-slate-400 block font-mono">per meter</span>
+                        <span className="type-caption text-muted block font-mono">per meter</span>
                       </td>
 
                       {/* Availability (Always In Stock) */}
                       <td className="py-4 px-4 text-center whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200">
-                          <CheckCircle2 className="h-3 w-3 text-emerald-600" />
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#23262b] bg-[#f4f6f8] px-2.5 py-0.5 rounded border border-[#e4e7ea]">
+                          <CheckCircle2 className="h-3 w-3 text-[#e01b22]" />
                           Always Available
                         </span>
                       </td>

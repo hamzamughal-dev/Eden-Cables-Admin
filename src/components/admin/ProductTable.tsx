@@ -411,7 +411,9 @@ export function ProductTable({
                         <div className="font-mono text-sm font-bold text-slate-900">
                           {formatCurrency(numPrice)}
                         </div>
-                        <span className="type-caption text-muted block font-mono">per meter</span>
+                        <span className="type-caption text-muted block font-mono">
+                          per {product.unit === "coil" ? "coil" : "meter"}
+                        </span>
                       </td>
 
                       {/* Availability (Always In Stock) */}

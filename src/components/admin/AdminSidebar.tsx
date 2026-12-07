@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { ADMIN_NAV_SECTIONS } from "@/lib/constants/navigation";
 import { Logo } from "@/components/shared/Logo";
 import { NavIcon } from "@/components/shared/NavIcon";
@@ -20,6 +21,8 @@ interface AdminSidebarProps {
 
 export function AdminSidebar({ adminUser }: AdminSidebarProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const queryClient = useQueryClient();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
@@ -29,7 +32,9 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
     try {
       await adminLogoutAction();
     } finally {
-      window.location.href = "/login";
+      queryClient.clear();
+      router.replace("/login");
+      router.refresh();
     }
   };
 

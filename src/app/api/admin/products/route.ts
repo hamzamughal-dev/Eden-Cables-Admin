@@ -26,6 +26,7 @@ export async function GET() {
         description,
         image_url,
         quantity,
+        unit,
         price,
         discount,
         category_id,
@@ -88,6 +89,7 @@ export async function GET() {
         description: p.description || null,
         image_url: p.image_url || null,
         quantity: p.quantity ?? 1000,
+        unit: p.unit || "meter",
         price: Number(p.price),
         discount: Number(p.discount || 0),
         category_id: p.category_id,
@@ -142,6 +144,7 @@ export async function POST(request: NextRequest) {
       dimension: productData.dimension?.trim() || null,
       description: productData.description?.trim() || null,
       image_url: productData.image_url?.trim() || null,
+      unit: productData.unit || "meter",
       price: productData.price,
       quantity: 1000, // Products are always available, background safe default
       discount: 0.00, // No discount, background safe default
@@ -159,6 +162,7 @@ export async function POST(request: NextRequest) {
         description,
         image_url,
         quantity,
+        unit,
         price,
         discount,
         category_id,

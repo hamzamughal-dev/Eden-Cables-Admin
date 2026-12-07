@@ -55,6 +55,7 @@ export default async function AdminProductsPage() {
       description,
       image_url,
       quantity,
+      unit,
       price,
       discount,
       category_id,

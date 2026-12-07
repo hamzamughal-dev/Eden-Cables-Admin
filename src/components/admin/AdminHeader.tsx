@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { ShieldCheck, LogOut, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { adminLogoutAction } from "@/lib/auth/admin";
@@ -13,6 +15,8 @@ interface AdminHeaderProps {
 }
 
 export function AdminHeader({ title, subtitle, adminEmail, action }: AdminHeaderProps) {
+  const router = useRouter();
+  const queryClient = useQueryClient();
   const [isLoggingOut, setIsLoggingOut] = React.useState(false);
 
   const handleLogout = async () => {
@@ -21,7 +25,9 @@ export function AdminHeader({ title, subtitle, adminEmail, action }: AdminHeader
     try {
       await adminLogoutAction();
     } finally {
-      window.location.href = "/login";
+      queryClient.clear();
+      router.replace("/login");
+      router.refresh();
     }
   };
 
@@ -33,7 +39,7 @@ export function AdminHeader({ title, subtitle, adminEmail, action }: AdminHeader
             {title}
           </h1>
           <span className="gap-1 hidden sm:inline-flex type-label font-mono font-bold uppercase tracking-wider bg-[#e01b22] text-white px-2 py-0.5 rounded-[4px]">
-            <Shield className="h-3 w-3 inline mr-1 -mt-0.5" />
+            <Shield className="h-3 w-3 inline mr-1" />
             Admin Console
           </span>
         </div>

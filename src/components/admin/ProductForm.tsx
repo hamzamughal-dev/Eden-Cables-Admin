@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useId } from "react";
 import { useRouter } from "next/navigation";
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { productSchema, ProductInput } from "@/validations/product";
 import { CategoryRecord, ProductRecord, WireTypeRecord } from "@/types/admin";
@@ -80,7 +80,6 @@ export function ProductForm({
     register,
     handleSubmit,
     control,
-    watch,
     setValue,
     formState: { errors },
   } = useForm<ProductInput>({
@@ -93,13 +92,15 @@ export function ProductForm({
       image_url: initialProduct?.image_url || "",
       category_id: initialProduct?.category_id || "",
       quantity: 1000, // Always available
+      unit: initialProduct?.unit || "meter",
       discount: 0,
     },
   });
 
-  const watchedDimension = watch("dimension");
-  const watchedCategoryId = watch("category_id");
-  const watchedImageUrl = watch("image_url");
+  const watchedDimension = useWatch({ control, name: "dimension" });
+  const watchedCategoryId = useWatch({ control, name: "category_id" });
+  const watchedImageUrl = useWatch({ control, name: "image_url" });
+  const watchedUnit = useWatch({ control, name: "unit" }) || "meter";
 
   // Filter categories by selected wire metal
   const filteredCategories = categories.filter((cat) => {
@@ -466,13 +467,46 @@ export function ProductForm({
               <span className="text-xs font-mono font-medium text-slate-400">Step 3 of 3</span>
             </div>
 
-            <div className="max-w-md">
-              <label
-                htmlFor="price"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5"
-              >
-                Unit Rate (PKR / Meter) <span className="text-rose-500">*</span>
-              </label>
+            <div className="max-w-md space-y-4">
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Pricing Unit <span className="text-rose-500">*</span>
+                </label>
+                <div className="grid grid-cols-2 gap-2.5">
+                  {(
+                    [
+                      { value: "meter", label: "Meter (m)" },
+                      { value: "coil", label: "Coil (90m)" },
+                    ] as const
+                  ).map((option) => {
+                    const isSelected = watchedUnit === option.value;
+                    return (
+                      <button
+                        key={option.value}
+                        type="button"
+                        disabled={isSubmitting}
+                        onClick={() => setValue("unit", option.value, { shouldValidate: true, shouldDirty: true })}
+                        className={`flex items-center justify-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs font-semibold transition-all cursor-pointer ${
+                          isSelected
+                            ? "border-[#e01b22] bg-[#e01b22]/10 text-[#e01b22] shadow-xs"
+                            : "border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50"
+                        }`}
+                      >
+                        {isSelected && <Check className="h-3.5 w-3.5" />}
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="price"
+                  className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5"
+                >
+                  Unit Rate (PKR / {watchedUnit === "coil" ? "Coil" : "Meter"}) <span className="text-rose-500">*</span>
+                </label>
               <div className="relative">
                 <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 text-sm font-semibold font-mono">
                   Rs.
@@ -495,6 +529,7 @@ export function ProductForm({
               {errors.price && (
                 <p className="mt-1.5 text-xs text-rose-500">{errors.price.message}</p>
               )}
+              </div>
               <p className="mt-2 text-[11px] text-slate-500 flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-[#e01b22] shrink-0" />
                 This rate is directly shown to clients on the storefront. No discount or stock limits applied.

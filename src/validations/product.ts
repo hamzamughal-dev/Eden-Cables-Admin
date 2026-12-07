@@ -33,6 +33,9 @@ export const productSchema = z.object({
   quantity: z
     .number()
     .optional(),
+  unit: z
+    .enum(["meter", "coil"])
+    .optional(),
   discount: z
     .number()
     .optional(),

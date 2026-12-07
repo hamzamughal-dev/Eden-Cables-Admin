@@ -24,10 +24,12 @@ export interface CategoryRecord {
 export interface ProductRecord {
   id: string;
   name: string;
+  
   dimension?: string | null;
   description: string | null;
   image_url?: string | null;
   quantity?: number;
+  unit?: "meter" | "coil";
   price: number;
   discount?: number; 
   category_id: string;
